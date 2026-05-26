@@ -4,13 +4,20 @@ class Program
 {
     static void Main()
     {
-        int maxInt = Calculator.Max(15, 30);
-        Console.WriteLine($"Max из 15 и 30: {maxInt}");
+        Repository<User> userRepo = new Repository<User>();
+        userRepo.Add(new User { Name = "Егор", Age = 20 });
+        userRepo.Add(new User { Name = "Кирилл", Age = 21 });
         
-        string maxStr = Calculator.Max("Apple", "Banana");
-        Console.WriteLine($"Max из Apple и Banana: {maxStr}");
+        Console.WriteLine("Пользователи:");
+        userRepo.PrintAll();
         
-        double minDouble = Calculator.Min(3.14, 2.71);
-        Console.WriteLine($"Min из 3.14 и 2.71: {minDouble}");
+        Console.WriteLine();
+        
+        Repository<Product> productRepo = new Repository<Product>();
+        productRepo.Add(new Product { Title = "Ноутбук", Price = 50000 });
+        productRepo.Add(new Product { Title = "Телефон", Price = 40000 });
+        
+        Console.WriteLine("Товары:");
+        productRepo.PrintAll();
     }
 }
